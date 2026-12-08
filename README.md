@@ -218,6 +218,8 @@ conditions:
     value_template: "{{ trigger.event.data.tag == 'gentle' }}"
 ```
 
+More complete automations are in [EXAMPLES.md](EXAMPLES.md).
+
 ## How I use it
 
 My own wake-up flow, for alarms tagged `morning`. Every ring shows a popup with **I'm up!** and **Snooze** on the bedroom tablet, plays a metal playlist on an Echo Dot and lets an AI voice (Claude through `ai_task`, spoken by [GLaSSIST](https://github.com/SmolinskiP/GLaSSIST)) say something. The first ring gets a gentle good morning. By ring five the voice has no mercy left.
@@ -235,6 +237,10 @@ My own wake-up flow, for alarms tagged `morning`. Every ring shows a popup with 
 Before every step the automation checks that the alarm is still ringing, so pressing **I'm up!** stops the escalation right away. After that the vacuum goes back to its dock, the volume returns to what it was before, and the voice says good morning and reads today's weather forecast. A snooze earns one short, slightly grumpy comment. A missed alarm sends a notification to my phone.
 
 With a ring duration of 3 minutes and no pause, the vacuum shows up 12 minutes after the alarm time. Plenty of time to get up. In theory.
+
+And there's coffee. Ten minutes before a `morning` alarm my PC monitor wakes up, the coffee machine starts and the radio comes on. Eight minutes later the machine turns off and the speaker announces that coffee is ready, with a Polish rhyme that loses everything in translation. This only works if I loaded the machine the evening before and confirmed it in Home Assistant. If I didn't, the speaker explains at 5 a.m. what I should have done last night.
+
+All of it, cleaned up so it works outside my house, is in [EXAMPLES.md](EXAMPLES.md): the escalation, snooze and after-wake automations, coffee and sunrise before the alarm, skipping days off, a bedside button and setting alarms by voice.
 
 ## Development
 
