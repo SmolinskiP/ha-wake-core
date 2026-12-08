@@ -4,6 +4,15 @@
 
 # Wake Core for Home Assistant
 
+I was looking for an alarm clock for Home Assistant that is dead simple to use, but lets me configure basically everything. The catch: I'm a heavy sleeper. My phone alarm has never woken me up, I just turn it off in my sleep and have no memory of it. So I need an alarm that escalates: lights, music, a sarcastic AI voice and, when all else fails, a robot vacuum sent into the bedroom. No existing integration could do that, so Wake Core happened.
+
+<p align="center">
+  <img src="assets/screenshots/card.png" alt="The Wake Core card with a list of alarms" width="456">
+  <img src="assets/screenshots/edit-alarm.png" alt="Editing an alarm in the Wake Core card" width="300">
+</p>
+
+<sub>The screenshots come from my Home Assistant, which runs in Polish. The card follows the Home Assistant language, with English built in.</sub>
+
 Wake Core is an alarm clock for Home Assistant. Set as many alarms as you like, repeat them on chosen days, snooze them, and react to every ring with your own automations.
 
 Wake Core is the engine only. It decides when an alarm rings, how long it rings, when it rings again and when it gives up. What happens during a ring is up to you: a popup on a tablet, an announcement from a voice assistant, lights, music or all of them. Wake Core fires events and you build the wake-up flow you want on top of them.
@@ -208,6 +217,24 @@ conditions:
   - condition: template
     value_template: "{{ trigger.event.data.tag == 'gentle' }}"
 ```
+
+## How I use it
+
+My own wake-up flow, for alarms tagged `morning`. Every ring shows a popup with **I'm up!** and **Snooze** on the bedroom tablet, plays a metal playlist on an Echo Dot and lets an AI voice (Claude through `ai_task`, spoken by [GLaSSIST](https://github.com/SmolinskiP/GLaSSIST)) say something. The first ring gets a gentle good morning. By ring five the voice has no mercy left.
+
+| Ring | Bedroom lights | Volume | Extra |
+|---|---|---|---|
+| 1 | 1%, warm | 10% | blinds go up |
+| 2 | 30%, warm | 30% | |
+| 3 | 100%, warm | 60% | |
+| 4 | 100%, cold white | 80% | |
+| 5 | flashing | 90% | the robot vacuum is sent to clean the bedroom |
+| 6 | flashing | 100% | |
+| 7+ | flashing | 100% | critical push on my iPhone, which ignores silent mode |
+
+Before every step the automation checks that the alarm is still ringing, so pressing **I'm up!** stops the escalation right away. After that the vacuum goes back to its dock, the volume returns to what it was before, and the voice says good morning and reads today's weather forecast. A snooze earns one short, slightly grumpy comment. A missed alarm sends a notification to my phone.
+
+With a ring duration of 3 minutes and no pause, the vacuum shows up 12 minutes after the alarm time. Plenty of time to get up. In theory.
 
 ## Development
 
