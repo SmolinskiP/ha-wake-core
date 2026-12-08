@@ -1,0 +1,159 @@
+create:
+  fields:
+    name:
+      required: true
+      example: "Work"
+      selector:
+        text:
+    time:
+      required: true
+      example: "07:00"
+      selector:
+        time:
+    days:
+      example: ["mon", "tue", "wed", "thu", "fri"]
+      selector:
+        select:
+          multiple: true
+          translation_key: weekday
+          options: &weekdays
+            - "mon"
+            - "tue"
+            - "wed"
+            - "thu"
+            - "fri"
+            - "sat"
+            - "sun"
+    date:
+      selector:
+        date:
+    tag:
+      example: "gentle"
+      selector:
+        text:
+    ring_duration:
+      example: 180
+      selector: &seconds
+        number:
+          min: 1
+          max: 7200
+          unit_of_measurement: s
+          mode: box
+    repeat_interval:
+      example: 0
+      selector: &seconds_zero
+        number:
+          min: 0
+          max: 7200
+          unit_of_measurement: s
+          mode: box
+    snooze_minutes:
+      example: 9
+      selector: &minutes
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: min
+          mode: box
+    max_attempts:
+      example: 10
+      selector: &attempts
+        number:
+          min: 1
+          max: 100
+          mode: box
+    media_player:
+      selector: &player
+        entity:
+          domain: media_player
+    media_content_id:
+      selector:
+        text:
+    media_content_type:
+      example: "music"
+      selector:
+        text:
+    volume:
+      selector: &volume
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+update:
+  fields:
+    alarm_id:
+      required: true
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    time:
+      selector:
+        time:
+    days:
+      selector:
+        select:
+          multiple: true
+          translation_key: weekday
+          options: *weekdays
+    date:
+      selector:
+        date:
+    tag:
+      selector:
+        text:
+    ring_duration:
+      selector: *seconds
+    repeat_interval:
+      selector: *seconds_zero
+    snooze_minutes:
+      selector: *minutes
+    max_attempts:
+      selector: *attempts
+    media_player:
+      selector: *player
+    media_content_id:
+      selector:
+        text:
+    media_content_type:
+      selector:
+        text:
+    volume:
+      selector: *volume
+delete:
+  fields:
+    alarm_id:
+      required: true
+      selector:
+        text:
+snooze:
+  fields:
+    alarm_id:
+      selector:
+        text:
+    minutes:
+      selector: *minutes
+    source:
+      example: "voice"
+      selector:
+        text:
+dismiss:
+  fields:
+    alarm_id:
+      selector:
+        text:
+    source:
+      example: "voice"
+      selector:
+        text:
+skip_next:
+  fields:
+    alarm_id:
+      required: true
+      selector:
+        text:
+    skip:
+      default: true
+      selector:
+        boolean:

@@ -1,0 +1,22 @@
+{
+  "domain": "wake_core",
+  "name": "Wake Core",
+  "codeowners": [
+    "@SmolinskiP"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/SmolinskiP/ha-wake-core",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/SmolinskiP/ha-wake-core/issues",
+  "loggers": [
+    "custom_components.wake_core"
+  ],
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

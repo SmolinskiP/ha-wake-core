@@ -1,0 +1,30 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "ringing": {
+        "default": "mdi:alarm",
+        "state": {
+          "on": "mdi:alarm-bell"
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "default": "mdi:alarm-note"
+      }
+    },
+    "sensor": {
+      "next_alarm": {
+        "default": "mdi:alarm-check"
+      }
+    }
+  },
+  "services": {
+    "create": { "service": "mdi:alarm-plus" },
+    "update": { "service": "mdi:alarm-check" },
+    "delete": { "service": "mdi:alarm-off" },
+    "snooze": { "service": "mdi:alarm-snooze" },
+    "dismiss": { "service": "mdi:alarm-off" },
+    "skip_next": { "service": "mdi:debug-step-over" }
+  }
+}

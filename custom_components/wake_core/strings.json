@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Wake Core adds alarms to Home Assistant. After setup, add alarms from this page or from the Wake Core card."
+      }
+    }
+  },
+  "config_subentries": {
+    "alarm": {
+      "entry_type": "Alarm",
+      "initiate_flow": {
+        "user": "Add alarm"
+      },
+      "step": {
+        "user": {
+          "title": "Add alarm",
+          "description": "Days left empty make a one-time alarm.",
+          "data": {
+            "name": "Name",
+            "time": "Time",
+            "days": "Days",
+            "date": "Date",
+            "tag": "Tag"
+          },
+          "data_description": {
+            "name": "Shown on the card and passed to automations.",
+            "time": "Local time when the alarm rings.",
+            "days": "Days to repeat on. Leave empty for a one-time alarm.",
+            "date": "Only for one-time alarms. Empty means the next time the clock shows this time.",
+            "tag": "Optional label, for example gentle or urgent, that automations can filter on."
+          },
+          "sections": {
+            "behavior": {
+              "name": "Ringing",
+              "description": "How long one ring lasts, the pause between rings and when to give up.",
+              "data": {
+                "ring_duration": "Ring duration",
+                "repeat_interval": "Pause after a ring",
+                "snooze_minutes": "Snooze",
+                "max_attempts": "Maximum rings"
+              },
+              "data_description": {
+                "ring_duration": "How long one ring lasts before it counts as unanswered.",
+                "repeat_interval": "Pause before ringing again after an unanswered ring. 0 rings again right away.",
+                "snooze_minutes": "Length of a manual snooze.",
+                "max_attempts": "After this many rings the alarm stops and reports it was missed."
+              }
+            },
+            "sound": {
+              "name": "Sound",
+              "description": "Optional: let Wake Core play media by itself. It plays on every ring and stops on snooze and dismiss.",
+              "data": {
+                "media_player": "Media player",
+                "media_content_id": "Media",
+                "media_content_type": "Media type",
+                "volume": "Volume"
+              },
+              "data_description": {
+                "media_player": "Player that plays the alarm sound.",
+                "media_content_id": "Media content ID, for example a URL or a media-source:// path.",
+                "media_content_type": "Media content type, usually music.",
+                "volume": "Volume set before playing. Empty keeps the current volume."
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Edit alarm",
+          "description": "Days left empty make a one-time alarm.",
+          "data": {
+            "name": "Name",
+            "time": "Time",
+            "days": "Days",
+            "date": "Date",
+            "tag": "Tag"
+          },
+          "data_description": {
+            "name": "Shown on the card and passed to automations.",
+            "time": "Local time when the alarm rings.",
+            "days": "Days to repeat on. Leave empty for a one-time alarm.",
+            "date": "Only for one-time alarms. Empty means the next time the clock shows this time.",
+            "tag": "Optional label, for example gentle or urgent, that automations can filter on."
+          },
+          "sections": {
+            "behavior": {
+              "name": "Ringing",
+              "description": "How long one ring lasts, the pause between rings and when to give up.",
+              "data": {
+                "ring_duration": "Ring duration",
+                "repeat_interval": "Pause after a ring",
+                "snooze_minutes": "Snooze",
+                "max_attempts": "Maximum rings"
+              },
+              "data_description": {
+                "ring_duration": "How long one ring lasts before it counts as unanswered.",
+                "repeat_interval": "Pause before ringing again after an unanswered ring. 0 rings again right away.",
+                "snooze_minutes": "Length of a manual snooze.",
+                "max_attempts": "After this many rings the alarm stops and reports it was missed."
+              }
+            },
+            "sound": {
+              "name": "Sound",
+              "description": "Optional: let Wake Core play media by itself. It plays on every ring and stops on snooze and dismiss.",
+              "data": {
+                "media_player": "Media player",
+                "media_content_id": "Media",
+                "media_content_type": "Media type",
+                "volume": "Volume"
+              },
+              "data_description": {
+                "media_player": "Player that plays the alarm sound.",
+                "media_content_id": "Media content ID, for example a URL or a media-source:// path.",
+                "media_content_type": "Media content type, usually music.",
+                "volume": "Volume set before playing. Empty keeps the current volume."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "name_required": "Enter a name.",
+        "date_with_days": "A date can only be set for a one-time alarm. Clear the days or the date.",
+        "ring_duration_too_short": "A ring must last at least one second.",
+        "media_content_required": "Choose media to play on the selected player.",
+        "invalid_alarm": "These alarm settings are not valid.",
+        "date_in_past": "The date and time are in the past."
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ringing": {
+        "name": "Ringing"
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ringing": "Ringing",
+              "snoozed": "Snoozed",
+              "dismissed": "Dismissed",
+              "missed": "Missed"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_alarm": {
+        "name": "Next alarm"
+      }
+    }
+  },
+  "services": {
+    "create": {
+      "name": "Create alarm",
+      "description": "Adds a new alarm.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Shown on the card and passed to automations."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Local time when the alarm rings."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Days to repeat on. Leave empty for a one-time alarm."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Only for one-time alarms. Empty means the next time the clock shows this time."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Optional label, for example gentle or urgent, that automations can filter on."
+        },
+        "ring_duration": {
+          "name": "Ring duration",
+          "description": "How long one ring lasts, in seconds."
+        },
+        "repeat_interval": {
+          "name": "Pause after a ring",
+          "description": "Pause after an unanswered ring, in seconds. 0 rings again right away."
+        },
+        "snooze_minutes": {
+          "name": "Snooze",
+          "description": "Length of a manual snooze."
+        },
+        "max_attempts": {
+          "name": "Maximum rings",
+          "description": "After this many rings the alarm stops and reports it was missed."
+        },
+        "media_player": {
+          "name": "Media player",
+          "description": "Player that plays the alarm sound."
+        },
+        "media_content_id": {
+          "name": "Media",
+          "description": "Media content ID, for example a URL or a media-source:// path."
+        },
+        "media_content_type": {
+          "name": "Media type",
+          "description": "Media content type, usually music."
+        },
+        "volume": {
+          "name": "Volume",
+          "description": "Volume set before playing. Empty keeps the current volume."
+        }
+      }
+    },
+    "update": {
+      "name": "Update alarm",
+      "description": "Changes the settings of an alarm. Fields left out stay unchanged.",
+      "fields": {
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "ID of the alarm, shown in the attributes of its switch."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Shown on the card and passed to automations."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Local time when the alarm rings."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Days to repeat on. Leave empty for a one-time alarm."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Only for one-time alarms. Empty means the next time the clock shows this time."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Optional label, for example gentle or urgent, that automations can filter on."
+        },
+        "ring_duration": {
+          "name": "Ring duration",
+          "description": "How long one ring lasts, in seconds."
+        },
+        "repeat_interval": {
+          "name": "Pause after a ring",
+          "description": "Pause after an unanswered ring, in seconds. 0 rings again right away."
+        },
+        "snooze_minutes": {
+          "name": "Snooze",
+          "description": "Length of a manual snooze."
+        },
+        "max_attempts": {
+          "name": "Maximum rings",
+          "description": "After this many rings the alarm stops and reports it was missed."
+        },
+        "media_player": {
+          "name": "Media player",
+          "description": "Player that plays the alarm sound."
+        },
+        "media_content_id": {
+          "name": "Media",
+          "description": "Media content ID, for example a URL or a media-source:// path."
+        },
+        "media_content_type": {
+          "name": "Media type",
+          "description": "Media content type, usually music."
+        },
+        "volume": {
+          "name": "Volume",
+          "description": "Volume set before playing. Empty keeps the current volume."
+        }
+      }
+    },
+    "delete": {
+      "name": "Delete alarm",
+      "description": "Removes an alarm.",
+      "fields": {
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "ID of the alarm, shown in the attributes of its switch."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Snooze",
+      "description": "Snoozes a ringing alarm.",
+      "fields": {
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "Alarm to snooze. Empty snoozes every ringing alarm."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "Snooze length. Empty uses the alarm setting."
+        },
+        "source": {
+          "name": "Source",
+          "description": "Who acted, for example card, voice or button. Passed to automations."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Dismiss",
+      "description": "Turns off a ringing or snoozed alarm until its next occurrence.",
+      "fields": {
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "Alarm to dismiss. Empty dismisses every ringing or snoozed alarm."
+        },
+        "source": {
+          "name": "Source",
+          "description": "Who acted, for example card, voice or button. Passed to automations."
+        }
+      }
+    },
+    "skip_next": {
+      "name": "Skip next",
+      "description": "Skips the next occurrence of a repeating alarm. On a one-time alarm it turns the alarm off.",
+      "fields": {
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "ID of the alarm, shown in the attributes of its switch."
+        },
+        "skip": {
+          "name": "Skip",
+          "description": "On skips the next occurrence, off cancels the skip."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Wake Core is not set up."
+    },
+    "unknown_alarm": {
+      "message": "There is no alarm with ID {alarm_id}."
+    },
+    "invalid_alarm": {
+      "message": "The alarm settings are invalid: {error}"
+    },
+    "date_in_past": {
+      "message": "The date and time are in the past."
+    }
+  }
+}

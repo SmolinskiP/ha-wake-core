@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Wake Core dodaje budziki do Home Assistanta. Po konfiguracji dodawaj budziki z tej strony albo z karty Wake Core."
+      }
+    }
+  },
+  "config_subentries": {
+    "alarm": {
+      "entry_type": "Budzik",
+      "initiate_flow": {
+        "user": "Dodaj budzik"
+      },
+      "step": {
+        "user": {
+          "title": "Dodaj budzik",
+          "description": "Puste dni oznaczają budzik jednorazowy.",
+          "data": {
+            "name": "Nazwa",
+            "time": "Godzina",
+            "days": "Dni",
+            "date": "Data",
+            "tag": "Tag"
+          },
+          "data_description": {
+            "name": "Widoczna na karcie i przekazywana do automatyzacji.",
+            "time": "Godzina dzwonienia (czas lokalny).",
+            "days": "Dni powtarzania. Zostaw puste dla budzika jednorazowego.",
+            "date": "Tylko dla budzika jednorazowego. Puste: najbliższy raz, gdy zegar pokaże tę godzinę.",
+            "tag": "Opcjonalna etykieta, np. łagodny albo bojowy, po której mogą filtrować automatyzacje."
+          },
+          "sections": {
+            "behavior": {
+              "name": "Dzwonienie",
+              "description": "Jak długo trwa jedno dzwonienie, przerwa między dzwonieniami i kiedy odpuścić.",
+              "data": {
+                "ring_duration": "Czas dzwonienia",
+                "repeat_interval": "Przerwa po dzwonieniu",
+                "snooze_minutes": "Drzemka",
+                "max_attempts": "Maks. liczba dzwonień"
+              },
+              "data_description": {
+                "ring_duration": "Jak długo trwa jedno dzwonienie, zanim zostanie uznane za nieodebrane.",
+                "repeat_interval": "Przerwa przed kolejnym dzwonieniem po nieodebranym. 0 oznacza, że dzwoni od razu.",
+                "snooze_minutes": "Długość ręcznej drzemki.",
+                "max_attempts": "Po tylu dzwonieniach budzik przestaje i zgłasza, że nikt nie wstał."
+              }
+            },
+            "sound": {
+              "name": "Dźwięk",
+              "description": "Opcjonalnie: Wake Core sam odtwarza dźwięk. Gra przy każdym dzwonieniu i cichnie przy drzemce i wyłączeniu.",
+              "data": {
+                "media_player": "Odtwarzacz",
+                "media_content_id": "Multimedia",
+                "media_content_type": "Typ multimediów",
+                "volume": "Głośność"
+              },
+              "data_description": {
+                "media_player": "Odtwarzacz, na którym gra budzik.",
+                "media_content_id": "ID multimediów, np. URL albo ścieżka media-source://.",
+                "media_content_type": "Typ multimediów, zwykle music.",
+                "volume": "Głośność ustawiana przed odtwarzaniem. Puste: bez zmiany."
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Edytuj budzik",
+          "description": "Puste dni oznaczają budzik jednorazowy.",
+          "data": {
+            "name": "Nazwa",
+            "time": "Godzina",
+            "days": "Dni",
+            "date": "Data",
+            "tag": "Tag"
+          },
+          "data_description": {
+            "name": "Widoczna na karcie i przekazywana do automatyzacji.",
+            "time": "Godzina dzwonienia (czas lokalny).",
+            "days": "Dni powtarzania. Zostaw puste dla budzika jednorazowego.",
+            "date": "Tylko dla budzika jednorazowego. Puste: najbliższy raz, gdy zegar pokaże tę godzinę.",
+            "tag": "Opcjonalna etykieta, np. łagodny albo bojowy, po której mogą filtrować automatyzacje."
+          },
+          "sections": {
+            "behavior": {
+              "name": "Dzwonienie",
+              "description": "Jak długo trwa jedno dzwonienie, przerwa między dzwonieniami i kiedy odpuścić.",
+              "data": {
+                "ring_duration": "Czas dzwonienia",
+                "repeat_interval": "Przerwa po dzwonieniu",
+                "snooze_minutes": "Drzemka",
+                "max_attempts": "Maks. liczba dzwonień"
+              },
+              "data_description": {
+                "ring_duration": "Jak długo trwa jedno dzwonienie, zanim zostanie uznane za nieodebrane.",
+                "repeat_interval": "Przerwa przed kolejnym dzwonieniem po nieodebranym. 0 oznacza, że dzwoni od razu.",
+                "snooze_minutes": "Długość ręcznej drzemki.",
+                "max_attempts": "Po tylu dzwonieniach budzik przestaje i zgłasza, że nikt nie wstał."
+              }
+            },
+            "sound": {
+              "name": "Dźwięk",
+              "description": "Opcjonalnie: Wake Core sam odtwarza dźwięk. Gra przy każdym dzwonieniu i cichnie przy drzemce i wyłączeniu.",
+              "data": {
+                "media_player": "Odtwarzacz",
+                "media_content_id": "Multimedia",
+                "media_content_type": "Typ multimediów",
+                "volume": "Głośność"
+              },
+              "data_description": {
+                "media_player": "Odtwarzacz, na którym gra budzik.",
+                "media_content_id": "ID multimediów, np. URL albo ścieżka media-source://.",
+                "media_content_type": "Typ multimediów, zwykle music.",
+                "volume": "Głośność ustawiana przed odtwarzaniem. Puste: bez zmiany."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "name_required": "Podaj nazwę.",
+        "date_with_days": "Datę można ustawić tylko dla budzika jednorazowego. Wyczyść dni albo datę.",
+        "ring_duration_too_short": "Dzwonienie musi trwać co najmniej sekundę.",
+        "media_content_required": "Wybierz multimedia do odtworzenia na wybranym odtwarzaczu.",
+        "invalid_alarm": "Te ustawienia budzika są nieprawidłowe.",
+        "date_in_past": "Data i godzina są w przeszłości."
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Poniedziałek",
+        "tue": "Wtorek",
+        "wed": "Środa",
+        "thu": "Czwartek",
+        "fri": "Piątek",
+        "sat": "Sobota",
+        "sun": "Niedziela"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ringing": {
+        "name": "Dzwoni"
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Zdarzenie",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ringing": "Dzwoni",
+              "snoozed": "Drzemka",
+              "dismissed": "Wyłączony",
+              "missed": "Nieodebrany"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_alarm": {
+        "name": "Następny budzik"
+      }
+    }
+  },
+  "services": {
+    "create": {
+      "name": "Utwórz budzik",
+      "description": "Dodaje nowy budzik.",
+      "fields": {
+        "name": {
+          "name": "Nazwa",
+          "description": "Widoczna na karcie i przekazywana do automatyzacji."
+        },
+        "time": {
+          "name": "Godzina",
+          "description": "Godzina dzwonienia (czas lokalny)."
+        },
+        "days": {
+          "name": "Dni",
+          "description": "Dni powtarzania. Zostaw puste dla budzika jednorazowego."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Tylko dla budzika jednorazowego. Puste: najbliższy raz, gdy zegar pokaże tę godzinę."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Opcjonalna etykieta, np. łagodny albo bojowy, po której mogą filtrować automatyzacje."
+        },
+        "ring_duration": {
+          "name": "Czas dzwonienia",
+          "description": "Jak długo trwa jedno dzwonienie, w sekundach."
+        },
+        "repeat_interval": {
+          "name": "Przerwa po dzwonieniu",
+          "description": "Przerwa po nieodebranym dzwonieniu, w sekundach. 0 oznacza, że dzwoni od razu."
+        },
+        "snooze_minutes": {
+          "name": "Drzemka",
+          "description": "Długość ręcznej drzemki."
+        },
+        "max_attempts": {
+          "name": "Maks. liczba dzwonień",
+          "description": "Po tylu dzwonieniach budzik przestaje i zgłasza, że nikt nie wstał."
+        },
+        "media_player": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, na którym gra budzik."
+        },
+        "media_content_id": {
+          "name": "Multimedia",
+          "description": "ID multimediów, np. URL albo ścieżka media-source://."
+        },
+        "media_content_type": {
+          "name": "Typ multimediów",
+          "description": "Typ multimediów, zwykle music."
+        },
+        "volume": {
+          "name": "Głośność",
+          "description": "Głośność ustawiana przed odtwarzaniem. Puste: bez zmiany."
+        }
+      }
+    },
+    "update": {
+      "name": "Zmień budzik",
+      "description": "Zmienia ustawienia budzika. Pominięte pola zostają bez zmian.",
+      "fields": {
+        "alarm_id": {
+          "name": "ID budzika",
+          "description": "ID budzika, widoczne w atrybutach jego przełącznika."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Widoczna na karcie i przekazywana do automatyzacji."
+        },
+        "time": {
+          "name": "Godzina",
+          "description": "Godzina dzwonienia (czas lokalny)."
+        },
+        "days": {
+          "name": "Dni",
+          "description": "Dni powtarzania. Zostaw puste dla budzika jednorazowego."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Tylko dla budzika jednorazowego. Puste: najbliższy raz, gdy zegar pokaże tę godzinę."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Opcjonalna etykieta, np. łagodny albo bojowy, po której mogą filtrować automatyzacje."
+        },
+        "ring_duration": {
+          "name": "Czas dzwonienia",
+          "description": "Jak długo trwa jedno dzwonienie, w sekundach."
+        },
+        "repeat_interval": {
+          "name": "Przerwa po dzwonieniu",
+          "description": "Przerwa po nieodebranym dzwonieniu, w sekundach. 0 oznacza, że dzwoni od razu."
+        },
+        "snooze_minutes": {
+          "name": "Drzemka",
+          "description": "Długość ręcznej drzemki."
+        },
+        "max_attempts": {
+          "name": "Maks. liczba dzwonień",
+          "description": "Po tylu dzwonieniach budzik przestaje i zgłasza, że nikt nie wstał."
+        },
+        "media_player": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, na którym gra budzik."
+        },
+        "media_content_id": {
+          "name": "Multimedia",
+          "description": "ID multimediów, np. URL albo ścieżka media-source://."
+        },
+        "media_content_type": {
+          "name": "Typ multimediów",
+          "description": "Typ multimediów, zwykle music."
+        },
+        "volume": {
+          "name": "Głośność",
+          "description": "Głośność ustawiana przed odtwarzaniem. Puste: bez zmiany."
+        }
+      }
+    },
+    "delete": {
+      "name": "Usuń budzik",
+      "description": "Usuwa budzik.",
+      "fields": {
+        "alarm_id": {
+          "name": "ID budzika",
+          "description": "ID budzika, widoczne w atrybutach jego przełącznika."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Drzemka",
+      "description": "Usypia dzwoniący budzik.",
+      "fields": {
+        "alarm_id": {
+          "name": "ID budzika",
+          "description": "Budzik do uśpienia. Puste: wszystkie dzwoniące."
+        },
+        "minutes": {
+          "name": "Minuty",
+          "description": "Długość drzemki. Puste: ustawienie budzika."
+        },
+        "source": {
+          "name": "Źródło",
+          "description": "Kto zareagował, np. card, voice albo button. Trafia do automatyzacji."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Wyłącz",
+      "description": "Wyłącza dzwoniący albo uśpiony budzik do następnego wystąpienia.",
+      "fields": {
+        "alarm_id": {
+          "name": "ID budzika",
+          "description": "Budzik do wyłączenia. Puste: wszystkie dzwoniące i w drzemce."
+        },
+        "source": {
+          "name": "Źródło",
+          "description": "Kto zareagował, np. card, voice albo button. Trafia do automatyzacji."
+        }
+      }
+    },
+    "skip_next": {
+      "name": "Pomiń następny",
+      "description": "Pomija następne wystąpienie cyklicznego budzika. Budzik jednorazowy wyłącza.",
+      "fields": {
+        "alarm_id": {
+          "name": "ID budzika",
+          "description": "ID budzika, widoczne w atrybutach jego przełącznika."
+        },
+        "skip": {
+          "name": "Pomiń",
+          "description": "Włączone pomija następne wystąpienie, wyłączone anuluje pominięcie."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Wake Core nie jest skonfigurowany."
+    },
+    "unknown_alarm": {
+      "message": "Nie ma budzika o ID {alarm_id}."
+    },
+    "invalid_alarm": {
+      "message": "Nieprawidłowe ustawienia budzika: {error}"
+    },
+    "date_in_past": {
+      "message": "Data i godzina są w przeszłości."
+    }
+  }
+}
