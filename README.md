@@ -17,6 +17,28 @@ Wake Core is an alarm clock for Home Assistant. Set as many alarms as you like, 
 
 Wake Core is the engine only. It decides when an alarm rings, how long it rings, when it rings again and when it gives up. What happens during a ring is up to you: a popup on a tablet, an announcement from a voice assistant, lights, music or all of them. Wake Core fires events and you build the wake-up flow you want on top of them.
 
+## How I use it
+
+My own wake-up flow, for alarms tagged `morning`. Every ring shows a popup with **I'm up!** and **Snooze** on the bedroom tablet, plays a metal playlist on an Echo Dot and lets an AI voice (Claude through `ai_task`, spoken by [GLaSSIST](https://github.com/SmolinskiP/GLaSSIST)) say something. The first ring gets a gentle good morning. By ring five the voice has no mercy left.
+
+| Ring | Bedroom lights | Volume | Extra |
+|---|---|---|---|
+| 1 | 1%, warm | 10% | blinds go up |
+| 2 | 30%, warm | 30% | |
+| 3 | 100%, warm | 60% | |
+| 4 | 100%, cold white | 80% | |
+| 5 | flashing | 90% | the robot vacuum is sent to clean the bedroom |
+| 6 | flashing | 100% | |
+| 7+ | flashing | 100% | critical push on my iPhone, which ignores silent mode |
+
+Before every step the automation checks that the alarm is still ringing, so pressing **I'm up!** stops the escalation right away. After that the vacuum goes back to its dock, the volume returns to what it was before, and the voice says good morning and reads today's weather forecast. A snooze earns one short, slightly grumpy comment. A missed alarm sends a notification to my phone.
+
+With a ring duration of 3 minutes and no pause, the vacuum shows up 12 minutes after the alarm time. Plenty of time to get up. In theory.
+
+And there's coffee: the machine starts ten minutes before the alarm, so it's ready before the first ring. Whether I am is another story.
+
+All of it, cleaned up so it works outside my house, is in [EXAMPLES.md](EXAMPLES.md): the escalation, snooze and after-wake automations, coffee and sunrise before the alarm, skipping days off, a bedside button and setting alarms by voice.
+
 ## Features
 
 - **Any number of alarms**, each with a name, time and repeat: one-time (optionally on a date), every day, weekdays, weekends or any set of days.
@@ -219,28 +241,6 @@ conditions:
 ```
 
 More complete automations are in [EXAMPLES.md](EXAMPLES.md).
-
-## How I use it
-
-My own wake-up flow, for alarms tagged `morning`. Every ring shows a popup with **I'm up!** and **Snooze** on the bedroom tablet, plays a metal playlist on an Echo Dot and lets an AI voice (Claude through `ai_task`, spoken by [GLaSSIST](https://github.com/SmolinskiP/GLaSSIST)) say something. The first ring gets a gentle good morning. By ring five the voice has no mercy left.
-
-| Ring | Bedroom lights | Volume | Extra |
-|---|---|---|---|
-| 1 | 1%, warm | 10% | blinds go up |
-| 2 | 30%, warm | 30% | |
-| 3 | 100%, warm | 60% | |
-| 4 | 100%, cold white | 80% | |
-| 5 | flashing | 90% | the robot vacuum is sent to clean the bedroom |
-| 6 | flashing | 100% | |
-| 7+ | flashing | 100% | critical push on my iPhone, which ignores silent mode |
-
-Before every step the automation checks that the alarm is still ringing, so pressing **I'm up!** stops the escalation right away. After that the vacuum goes back to its dock, the volume returns to what it was before, and the voice says good morning and reads today's weather forecast. A snooze earns one short, slightly grumpy comment. A missed alarm sends a notification to my phone.
-
-With a ring duration of 3 minutes and no pause, the vacuum shows up 12 minutes after the alarm time. Plenty of time to get up. In theory.
-
-And there's coffee. Ten minutes before a `morning` alarm my PC monitor wakes up, the coffee machine starts and the radio comes on. Eight minutes later the machine turns off and the speaker announces that coffee is ready, with a Polish rhyme that loses everything in translation. This only works if I loaded the machine the evening before and confirmed it in Home Assistant. If I didn't, the speaker explains at 5 a.m. what I should have done last night.
-
-All of it, cleaned up so it works outside my house, is in [EXAMPLES.md](EXAMPLES.md): the escalation, snooze and after-wake automations, coffee and sunrise before the alarm, skipping days off, a bedside button and setting alarms by voice.
 
 ## Development
 
