@@ -59,9 +59,9 @@ Home Assistant 2026.3 or newer.
 
 ### HACS
 
-1. In HACS, open the menu in the top right and choose **Custom repositories**.
-2. Add `https://github.com/SmolinskiP/ha-wake-core` with the category **Integration**.
-3. Install **Wake Core** and restart Home Assistant.
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=SmolinskiP&repository=ha-wake-core&category=integration)
+
+Wake Core is in the HACS default store. Search for **Wake Core** in HACS, install it and restart Home Assistant.
 
 ### Manual
 
